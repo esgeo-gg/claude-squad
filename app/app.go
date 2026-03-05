@@ -121,7 +121,8 @@ func newHome(ctx context.Context, program string, autoYes bool) *home {
 		state:        stateDefault,
 		appState:     appState,
 	}
-	h.list = ui.NewList(&h.spinner, autoYes)
+	configDir, _ := config.GetConfigDir()
+	h.list = ui.NewList(&h.spinner, autoYes, configDir)
 
 	// Load saved instances
 	instances, err := storage.LoadInstances()
